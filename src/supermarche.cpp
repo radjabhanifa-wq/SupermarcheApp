@@ -49,3 +49,11 @@ void Supermarche::servirClient(int numeroCaisse) {
 
 std::vector<Caisse>& Supermarche::getCaisses() { return caisses; }
 int Supermarche::getTotalClientsServis() const { return totalServis; }
+void Supermarche::ouvrirCaisse(int numero) {
+    for (auto& c : caisses) {
+        if (c.getNumero() == numero) {
+            c.ouvrir();
+            return;
+        }
+    }
+}
